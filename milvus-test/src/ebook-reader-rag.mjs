@@ -1,9 +1,9 @@
 import "dotenv/config";
 import { MilvusClient, MetricType } from '@zilliz/milvus2-sdk-node';
-import { ChatOpenAI, OpenAIEmbeddings } from "@langchain/openai";
+import { ChatOpenAI } from "@langchain/openai";
+import { createArkMultimodalEmbeddingsFromEnv } from "./lib/ark-multimodal-embeddings.mjs";
 
 const COLLECTION_NAME = 'ebook_collection';
-const VECTOR_DIM = 1024;
 
 // 初始化 OpenAI Chat 模型
 const model = new ChatOpenAI({
@@ -16,14 +16,7 @@ const model = new ChatOpenAI({
 });
 
 // 初始化 Embeddings 模型
-const embeddings = new OpenAIEmbeddings({
-  apiKey: process.env.OPENAI_API_KEY,
-  model: process.env.EMBEDDINGS_MODEL_NAME,
-  configuration: {
-    baseURL: process.env.OPENAI_BASE_URL
-  },
-  dimensions: VECTOR_DIM
-});
+const embeddings = createArkMultimodalEmbeddingsFromEnv();
 
 // 初始化 Milvus 客户端
 const client = new MilvusClient({
